@@ -1,6 +1,7 @@
 import CtaBanner from './CtaBanner.jsx'
 import TradingVisual from './TradingVisual.jsx'
 import { Check, ArrowRight, Icon } from './icons.jsx'
+import { screenshotSrcSet, SCREENSHOT_SIZES } from '../lib/img.js'
 
 const stats = [
   { num: '4M+', lbl: 'Registered users' },
@@ -52,31 +53,31 @@ const story = [
   {
     step: '01',
     title: 'The Beginning',
-    image: '/about/the-beginning.jpg', w: 1200, h: 900,
+    image: '/about/the-beginning.webp', w: 1200, h: 900,
     text: 'Ai Nobiloption started with six fintech and algorithmic-trading specialists who shared one goal: to make automated trading as straightforward and dependable as everyday online banking.',
   },
   {
     step: '02',
     title: 'First Launch',
-    image: '/about/first-launch.jpg', w: 1200, h: 900,
+    image: '/about/first-launch.webp', w: 1200, h: 900,
     text: 'The platform went live with 12 cryptocurrencies, and more than 10,000 traders joined in the very first month. A clean, uncluttered interface paired with hands-free automation set it apart from day one.',
   },
   {
     step: '03',
     title: 'Growing the Community',
-    image: '/about/growing-the-community.jpg', w: 1200, h: 900,
+    image: '/about/growing-the-community.webp', w: 1200, h: 900,
     text: 'Within its first year, Ai Nobiloption passed 500,000 users. New currencies were added, along with round-the-clock customer support in several languages.',
   },
   {
     step: '04',
     title: 'Reaching New Markets',
-    image: '/about/reaching-new-markets.jpg', w: 1200, h: 900,
+    image: '/about/reaching-new-markets.webp', w: 1200, h: 900,
     text: 'As demand grew, Ai Nobiloption expanded into many new markets, introducing local payment options and enabling two-factor authentication on every account along the way.',
   },
   {
     step: '05',
     title: 'Today',
-    image: '/about/today.jpg', w: 1200, h: 900,
+    image: '/about/today.webp', w: 1200, h: 900,
     text: 'Now serving 4M+ registered users across 65+ currencies, Ai Nobiloption keeps growing every day, with the original mission unchanged: make automated trading accessible to everyone.',
   },
 ]
@@ -195,10 +196,13 @@ export default function About() {
                 <div className="about-story-media">
                   <img
                     src={s.image}
+                    srcSet={screenshotSrcSet(s.image)}
+                    sizes={SCREENSHOT_SIZES}
                     alt={`${s.title}, Ai Nobiloption`}
                     width={s.w}
                     height={s.h}
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div className="about-story-copy">

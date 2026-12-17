@@ -48,8 +48,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en-AU" className={`${inter.variable} ${grotesk.variable}`}>
       <body>
+        <a className="skip-link" href="#main">Skip to content</a>
         <Header />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <Footer />
 
         <RevealProvider />

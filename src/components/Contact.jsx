@@ -5,7 +5,7 @@ import { Icon } from './icons.jsx'
 // Layout and components follow the site's own design system; copy is
 // Ai Nobiloption-branded.
 const info = [
-  { icon: 'mail', title: 'Email', value: 'support@ai-nobiloption.com', hint: 'Replies within a few hours' },
+  { icon: 'mail', title: 'Email', value: 'support@ai-nobiloption.com', mailto: true, hint: 'Replies within a few hours' },
   { icon: 'clock', title: 'Support Hours', value: '24/7, 365 days a year', hint: 'Round-the-clock assistance' },
   { icon: 'zap', title: 'Response Time', value: 'Most questions answered within a few hours', hint: 'Fast, helpful support' },
 ]
@@ -41,7 +41,7 @@ export default function Contact() {
                   <span className="ct-card-ico"><Icon name={i.icon} size={22} /></span>
                   <div>
                     <h3>{i.title}</h3>
-                    <p>{i.value}</p>
+                    <p>{i.mailto ? <a className="ct-mail" href={`mailto:${i.value}`}>{i.value}</a> : i.value}</p>
                     <small>{i.hint}</small>
                   </div>
                 </div>

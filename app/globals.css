@@ -1222,3 +1222,19 @@ body.menu-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .route-spinner { animation: none; border-top-color: var(--primary-light); }
 }
+
+/* ---------- Accessibility and small UI fixes ---------- */
+/* Skip link: off-screen until it takes focus, then pinned to the top-left. */
+.skip-link {
+  position: absolute; top: 0; left: -9999px; z-index: 100;
+  background: var(--primary); color: #11130A;
+  padding: 10px 16px; border-radius: 0 0 10px 0;
+  font-size: 14px; font-weight: 700;
+}
+.skip-link:focus { left: 0; }
+
+/* Contact email link */
+.ct-mail { color: var(--primary); text-underline-offset: 3px; text-decoration: underline; }
+
+/* Footer links: give each one a tap target of at least 24px tall (WCAG 2.5.8). */
+.footer ul a, .footer-legal nav a { display: inline-block; padding: 4px 0; }
