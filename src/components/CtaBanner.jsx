@@ -15,7 +15,7 @@ export default function CtaBanner({ title, text, cta }) {
             <h2>{title}</h2>
             <p>{text}</p>
           </div>
-          <a className="btn btn-primary" href="/" data-scroll="#register">
+          <a className="btn btn-primary" href="https://vectorai360.com/" target="_blank" rel="noopener noreferrer">
             {cta} <ArrowRight />
           </a>
         </div>
