@@ -10,7 +10,7 @@ export default function Hero() {
       <div className="orb orb-2"></div>
 
       <div className="container hero-inner">
-        <div className="hero-copy reveal">
+        <div className="hero-copy">
           <h1 className="h1">
             {hero.title} <mark>{hero.titleMark}</mark>
           </h1>
@@ -33,7 +33,7 @@ export default function Hero() {
         </div>
 
         {/* Registration form */}
-        <div className="form-wrap reveal">
+        <div className="form-wrap">
           <div className="reg-card">
             <h2>Register Now</h2>
             <p className="sub">It only takes about two minutes to get started</p>

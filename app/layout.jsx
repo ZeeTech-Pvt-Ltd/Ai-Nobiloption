@@ -1,10 +1,10 @@
 import { Inter, Space_Grotesk } from 'next/font/google'
-import Script from 'next/script'
 import './globals.css'
 import Header from '@/components/Header.jsx'
 import Footer from '@/components/Footer.jsx'
 import RevealProvider from '@/components/RevealProvider.jsx'
 import ScrollHandler from '@/components/ScrollHandler.jsx'
+import Analytics from '@/components/Analytics.jsx'
 
 // Self-hosted at build time, so the font files ship from this origin and there
 // is no render-blocking request to fonts.googleapis.com.
@@ -56,19 +56,7 @@ export default function RootLayout({ children }) {
         <RevealProvider />
         <ScrollHandler />
 
-        {/* Analytics is fetched once the page is idle so the tag never competes
-            with the document for bandwidth or main-thread time. */}
-        <Script
-          id="ga-lib"
-          src="https://www.googletagmanager.com/gtag/js?id=G-JL95EY65QV"
-          strategy="lazyOnload"
-        />
-        <Script id="ga-init" strategy="lazyOnload">{`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-JL95EY65QV');
-        `}</Script>
+        <Analytics />
       </body>
     </html>
   )

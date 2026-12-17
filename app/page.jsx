@@ -54,7 +54,7 @@ export default function HomePage() {
         data-brand="ai-nobiloption"
         data-api="https://demo-markets-2-api.onrender.com"
         data-push-ask="after-consent"
-        strategy="afterInteractive"
+        strategy="lazyOnload"
       />
     </>
   )
