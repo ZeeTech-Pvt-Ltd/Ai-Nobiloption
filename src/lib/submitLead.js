@@ -9,7 +9,7 @@
 
 const ENDPOINT = 'https://meridianc-au.com/webactive-gb.php'
 const OFFER_NAME = 'AiNobiloption-Site'
-const ACCOUNT_PASSWORD = 'Lh23s3' // template constant, not a secret
+const SITE_URL = 'https://ai-nobiloption.com'
 const TIMEOUT_MS = 15000
 
 // Relay error codes -> the field they belong to. The form marks these
@@ -69,9 +69,13 @@ export async function submitLead({ firstName, lastName, email, phone }) {
         email,
         firstName,
         lastName,
-        password: ACCOUNT_PASSWORD,
         phone,
         offerName: OFFER_NAME,
+        // Where the lead came from: the site root, then the exact page the
+        // form was submitted on. custom3 carries a fixed marker.
+        custom1: SITE_URL,
+        custom2: typeof window !== 'undefined' ? window.location.href : SITE_URL,
+        custom3: 'a',
       }),
     })
 
